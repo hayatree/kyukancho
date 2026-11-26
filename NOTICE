@@ -1,0 +1,19 @@
+kyukancho
+Copyright (c) 2026 hayatree
+
+kyukancho is an independent Rust and CUDA implementation of Qwen3-TTS. It was written by following the reference
+implementation step by step, so parts of it are translations of that code into another language, modified and
+restructured (batched decoding, CUDA graphs, own kernels). Those parts derive from:
+
+- Qwen3-TTS (https://github.com/QwenLM/Qwen3-TTS, the qwen_tts package)
+  Copyright 2026 The Qwen team, Alibaba Group and the HuggingFace Inc. team, Apache License 2.0
+  Model architecture and decoding loop (talker, code predictor), prompt assembly for voice cloning, sampling
+  settings, mel spectrogram and ECAPA-TDNN speaker encoder, the 12 Hz speech tokenizer encoder and decoder.
+
+- Hugging Face Transformers (https://github.com/huggingface/transformers)
+  Copyright 2020 The HuggingFace Inc. team, Apache License 2.0
+  Tokenizer behaviour (Qwen2 byte-level BPE, added tokens), the Mimi encoder used by the speech tokenizer, and the
+  logits processors of generate() (repetition penalty, temperature, top-k, suppressed tokens).
+
+The scripts in scripts/ call qwen_tts and transformers to record reference values; they are not part of the
+engine. The Apache License 2.0 is in LICENSE-APACHE. No model weights are included.
